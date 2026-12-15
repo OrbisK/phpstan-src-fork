@@ -9,6 +9,8 @@ use PHPStan\Command\Output;
 use PHPStan\File\SimpleRelativePathHelper;
 use PHPStan\Testing\ErrorFormatterTestCase;
 use PHPUnit\Framework\Attributes\DataProvider;
+use function array_column;
+use function count;
 use function sprintf;
 
 class GitlabErrorFormatterTest extends ErrorFormatterTestCase
@@ -33,7 +35,7 @@ class GitlabErrorFormatterTest extends ErrorFormatterTestCase
     {
         "description": "Foo",
         "check_name": null,
-        "fingerprint": "6abb362772fbdccae8a28d587f4d3c7c9b53ea12f6bc6b65413d1ebd93623384",
+        "fingerprint": "e0a574d36b15d48b3b745ebcac8a5b913023634838b50d2b7c68100a085fba4e",
         "severity": "major",
         "location": {
             "path": "with space/and unicode 😃/project/folder with unicode 😃/file name with \"spaces\" and unicode 😃.php",
@@ -74,7 +76,7 @@ class GitlabErrorFormatterTest extends ErrorFormatterTestCase
     {
         "description": "Bar\nBar2",
         "check_name": null,
-        "fingerprint": "fe79523fc7bada98c02a5b39713913e9d4bca28c19349ad9e2dfd508c10b0645",
+        "fingerprint": "892a2072d4c50889d89413cda330d412aea09357332a429803f87ef2ea917f4a",
         "severity": "major",
         "location": {
             "path": "with space/and unicode 😃/project/folder with unicode 😃/file name with \"spaces\" and unicode 😃.php",
@@ -86,7 +88,7 @@ class GitlabErrorFormatterTest extends ErrorFormatterTestCase
     {
         "description": "Foo",
         "check_name": null,
-        "fingerprint": "6abb362772fbdccae8a28d587f4d3c7c9b53ea12f6bc6b65413d1ebd93623384",
+        "fingerprint": "e0a574d36b15d48b3b745ebcac8a5b913023634838b50d2b7c68100a085fba4e",
         "severity": "major",
         "location": {
             "path": "with space/and unicode 😃/project/folder with unicode 😃/file name with \"spaces\" and unicode 😃.php",
@@ -98,7 +100,7 @@ class GitlabErrorFormatterTest extends ErrorFormatterTestCase
     {
         "description": "Foo<Bar>",
         "check_name": null,
-        "fingerprint": "b385cc901ed0e76668bf301db18930722f72f1749633f3f813cd5f07a53635f4",
+        "fingerprint": "afc75dec46c5bc2b2c9eb597dd0eb79c6d109e49151c7c607a358c487cb055fa",
         "severity": "major",
         "location": {
             "path": "with space/and unicode \ud83d\ude03/project/foo.php",
@@ -110,7 +112,7 @@ class GitlabErrorFormatterTest extends ErrorFormatterTestCase
     {
         "description": "Bar\nBar2",
         "check_name": null,
-        "fingerprint": "1e0d1bff056902ce5c69133c81e65f6de9b632746a2e7935d8af39cd3be89daa",
+        "fingerprint": "54b41f7dc015ea0deed117d085bb4305130f111761abc8e2b46a5775e957bd7f",
         "severity": "major",
         "location": {
             "path": "with space/and unicode \ud83d\ude03/project/foo.php",
@@ -131,7 +133,7 @@ class GitlabErrorFormatterTest extends ErrorFormatterTestCase
     {
         "description": "Bar\nBar2",
         "check_name": null,
-        "fingerprint": "fe79523fc7bada98c02a5b39713913e9d4bca28c19349ad9e2dfd508c10b0645",
+        "fingerprint": "892a2072d4c50889d89413cda330d412aea09357332a429803f87ef2ea917f4a",
         "severity": "major",
         "location": {
             "path": "with space/and unicode 😃/project/folder with unicode 😃/file name with \"spaces\" and unicode 😃.php",
@@ -143,7 +145,7 @@ class GitlabErrorFormatterTest extends ErrorFormatterTestCase
     {
         "description": "Foo",
         "check_name": null,
-        "fingerprint": "6abb362772fbdccae8a28d587f4d3c7c9b53ea12f6bc6b65413d1ebd93623384",
+        "fingerprint": "e0a574d36b15d48b3b745ebcac8a5b913023634838b50d2b7c68100a085fba4e",
         "severity": "major",
         "location": {
             "path": "with space/and unicode 😃/project/folder with unicode 😃/file name with \"spaces\" and unicode 😃.php",
@@ -155,7 +157,7 @@ class GitlabErrorFormatterTest extends ErrorFormatterTestCase
     {
         "description": "Bar\nBar2",
         "check_name": null,
-        "fingerprint": "6d9900c4c12f8049751e3dc350bbc9627e3509b906909005f010a9c6d965cc49",
+        "fingerprint": "54b41f7dc015ea0deed117d085bb4305130f111761abc8e2b46a5775e957bd7f",
         "severity": "major",
         "location": {
             "path": "with space/and unicode \ud83d\ude03/project/foo.php",
@@ -167,7 +169,7 @@ class GitlabErrorFormatterTest extends ErrorFormatterTestCase
     {
         "description": "Foo<Bar>",
         "check_name": null,
-        "fingerprint": "b385cc901ed0e76668bf301db18930722f72f1749633f3f813cd5f07a53635f4",
+        "fingerprint": "afc75dec46c5bc2b2c9eb597dd0eb79c6d109e49151c7c607a358c487cb055fa",
         "severity": "major",
         "location": {
             "path": "with space/and unicode \ud83d\ude03/project/foo.php",
@@ -179,7 +181,7 @@ class GitlabErrorFormatterTest extends ErrorFormatterTestCase
     {
         "description": "Bar\nBar2",
         "check_name": null,
-        "fingerprint": "1e0d1bff056902ce5c69133c81e65f6de9b632746a2e7935d8af39cd3be89daa",
+        "fingerprint": "5a0d3e15dce467d6475541ebda4c353a6b4909068ca6effdadc264fdfc7741bf",
         "severity": "major",
         "location": {
             "path": "with space/and unicode \ud83d\ude03/project/foo.php",
@@ -231,7 +233,7 @@ class GitlabErrorFormatterTest extends ErrorFormatterTestCase
     {
         "description": "Bar\nBar2",
         "check_name": null,
-        "fingerprint": "fe79523fc7bada98c02a5b39713913e9d4bca28c19349ad9e2dfd508c10b0645",
+        "fingerprint": "892a2072d4c50889d89413cda330d412aea09357332a429803f87ef2ea917f4a",
         "severity": "major",
         "location": {
             "path": "with space/and unicode \ud83d\ude03/project/folder with unicode \ud83d\ude03/file name with \"spaces\" and unicode \ud83d\ude03.php",
@@ -243,7 +245,7 @@ class GitlabErrorFormatterTest extends ErrorFormatterTestCase
     {
         "description": "Foo",
         "check_name": null,
-        "fingerprint": "6abb362772fbdccae8a28d587f4d3c7c9b53ea12f6bc6b65413d1ebd93623384",
+        "fingerprint": "e0a574d36b15d48b3b745ebcac8a5b913023634838b50d2b7c68100a085fba4e",
         "severity": "major",
         "location": {
             "path": "with space/and unicode \ud83d\ude03/project/folder with unicode \ud83d\ude03/file name with \"spaces\" and unicode \ud83d\ude03.php",
@@ -255,7 +257,7 @@ class GitlabErrorFormatterTest extends ErrorFormatterTestCase
     {
         "description": "Foo<Bar>",
         "check_name": null,
-        "fingerprint": "b385cc901ed0e76668bf301db18930722f72f1749633f3f813cd5f07a53635f4",
+        "fingerprint": "afc75dec46c5bc2b2c9eb597dd0eb79c6d109e49151c7c607a358c487cb055fa",
         "severity": "major",
         "location": {
             "path": "with space/and unicode \ud83d\ude03/project/foo.php",
@@ -267,7 +269,7 @@ class GitlabErrorFormatterTest extends ErrorFormatterTestCase
     {
         "description": "Bar\nBar2",
         "check_name": null,
-        "fingerprint": "1e0d1bff056902ce5c69133c81e65f6de9b632746a2e7935d8af39cd3be89daa",
+        "fingerprint": "54b41f7dc015ea0deed117d085bb4305130f111761abc8e2b46a5775e957bd7f",
         "severity": "major",
         "location": {
             "path": "with space/and unicode \ud83d\ude03/project/foo.php",
@@ -310,7 +312,7 @@ class GitlabErrorFormatterTest extends ErrorFormatterTestCase
     {
         "description": "Foobar\\\\Buz",
         "check_name": "foobar.buz",
-        "fingerprint": "4a62156a7a40b54d77e4598c065da54311b476d2252a59ff9f7a3ce844bade92",
+        "fingerprint": "45d545e7238bf2f3f08ce01c2a7e72316c28904d2b066112fa80faeb8da4e020",
         "severity": "major",
         "location": {
             "path": "with space/and unicode \ud83d\ude03/project/foo.php",
@@ -347,36 +349,55 @@ class GitlabErrorFormatterTest extends ErrorFormatterTestCase
 
 	public function testFingerprintDoesNotDependOnBaseDirectory(): void
 	{
-		$fingerprints = [];
-		foreach (['/builds/runner/0/group/project', '/builds/runner/1/group/project'] as $baseDirectory) {
-			$output = $this->createMock(Output::class);
-			$output->expects($this->once())
-				->method('writeRaw')
-				->willReturnCallback(static function (string $json) use (&$fingerprints): void {
-					$fingerprints[] = Json::decode($json, Json::FORCE_ARRAY)[0]['fingerprint'];
-				});
+		$this->assertSame(
+			$this->getFingerprints('/builds/runner/0/group/project', [new Error('Foo', '/builds/runner/0/group/project/src/foo.php', 4)]),
+			$this->getFingerprints('/builds/runner/1/group/project', [new Error('Foo', '/builds/runner/1/group/project/src/foo.php', 4)]),
+		);
+	}
 
-			$formatter = new GitlabErrorFormatter(new SimpleRelativePathHelper($baseDirectory));
-			$formatter->formatErrors(
-				new AnalysisResult(
-					[new Error('Foo', $baseDirectory . '/src/foo.php', 4)],
-					[],
-					[],
-					[],
-					[],
-					false,
-					null,
-					true,
-					0,
-					false,
-					[],
-				),
-				$output,
-			);
-		}
+	public function testFingerprintDoesNotDependOnLine(): void
+	{
+		$this->assertSame(
+			$this->getFingerprints('/data/folder', [new Error('Foo', '/data/folder/foo.php', 4, identifier: 'foo.bar')]),
+			$this->getFingerprints('/data/folder', [new Error('Foo', '/data/folder/foo.php', 10, identifier: 'foo.bar')]),
+		);
+	}
+
+	public function testIdenticalErrorsInOneFileHaveDifferentFingerprints(): void
+	{
+		$fingerprints = $this->getFingerprints('/data/folder', [
+			new Error('Foo', '/data/folder/foo.php', 4, identifier: 'foo.bar'),
+			new Error('Foo', '/data/folder/foo.php', 10, identifier: 'foo.bar'),
+		]);
 
 		$this->assertCount(2, $fingerprints);
-		$this->assertSame($fingerprints[0], $fingerprints[1]);
+		$this->assertNotSame($fingerprints[0], $fingerprints[1]);
+	}
+
+	/**
+	 * @param non-empty-list<Error> $errors
+	 * @return non-empty-list<string>
+	 */
+	private function getFingerprints(string $baseDirectory, array $errors): array
+	{
+		$json = '';
+		$output = $this->createMock(Output::class);
+		$output->expects($this->once())
+			->method('writeRaw')
+			->willReturnCallback(static function (string $message) use (&$json): void {
+				$json = $message;
+			});
+
+		$formatter = new GitlabErrorFormatter(new SimpleRelativePathHelper($baseDirectory));
+		$formatter->formatErrors(
+			new AnalysisResult($errors, [], [], [], [], false, null, true, 0, false, []),
+			$output,
+		);
+
+		$fingerprints = array_column(Json::decode($json, Json::FORCE_ARRAY), 'fingerprint');
+		$this->assertCount(count($errors), $fingerprints);
+
+		return $fingerprints;
 	}
 
 }

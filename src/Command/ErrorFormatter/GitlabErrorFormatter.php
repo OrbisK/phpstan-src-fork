@@ -28,9 +28,20 @@ final class GitlabErrorFormatter implements ErrorFormatter
 	public function formatErrors(AnalysisResult $analysisResult, Output $output): int
 	{
 		$errorsArray = [];
+		$occurrences = [];
 
 		foreach ($analysisResult->getFileSpecificErrors() as $fileSpecificError) {
 			$relativePath = $this->relativePathHelper->getRelativePath($fileSpecificError->getFile());
+
+			// The line is left out so that the fingerprint survives changes in the code above the error.
+			// Identical errors are told apart by their order in the file instead - the errors are already sorted by line.
+			$fingerprintKey = implode("\0", [
+				$relativePath,
+				$fileSpecificError->getIdentifier() ?? '',
+				$fileSpecificError->getMessage(),
+			]);
+			$occurrences[$fingerprintKey] = ($occurrences[$fingerprintKey] ?? 0) + 1;
+
 			$error = [
 				'description' => $fileSpecificError->getMessage(),
 				// This field is intended to be shown in the GitLab code quality scan widget and mentioned in the GitLab docs.
@@ -39,16 +50,7 @@ final class GitlabErrorFormatter implements ErrorFormatter
 				// For example, they might prepend `check_name` to `description`, causing GitLab to show the error identifier as part of the message.
 				// TODO: remove this comment once the GitLab bug is fixed
 				'check_name' => $fileSpecificError->getIdentifier(),
-				'fingerprint' => hash(
-					'sha256',
-					implode(
-						[
-							$relativePath,
-							$fileSpecificError->getLine(),
-							$fileSpecificError->getMessage(),
-						],
-					),
-				),
+				'fingerprint' => hash('sha256', $fingerprintKey . "\0" . $occurrences[$fingerprintKey]),
 				'severity' => $fileSpecificError->canBeIgnored() ? 'major' : 'blocker',
 				'location' => [
 					'path' => $relativePath,
